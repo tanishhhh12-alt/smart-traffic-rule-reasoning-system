@@ -1,0 +1,55 @@
+# Build outputs
+backend/target/
+frontend/dist/
+frontend/node_modules/
+frontend/.vite/
+frontend/*.tsbuildinfo
+frontend/vite.config.js
+frontend/vite.config.d.ts
+*.class
+*.jar
+*.war
+
+# IDE
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/tasks.json
+!.vscode/launch.json
+*.iml
+.classpath
+.project
+.settings/
+
+# Environment & secrets
+.env
+.env.local
+*.env
+!*.env.example
+backend/src/main/resources/application-local.yml
+
+# Logs & temp
+logs/
+*.log
+*.tmp
+dump.rdb
+strrs_db.mv.db
+strrs_db.trace.db
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Maven/Java
+.mvn/wrapper/maven-wrapper.jar
+tools/
+
+# Local-only material (not part of the published project)
+reference/
+*.zip
+*.tgz
+architecture.docx
+
+
+# Unrelated scratch code (kept locally only)
+Project/

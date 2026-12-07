@@ -1,0 +1,92 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "STRRS: backend (dev)",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoLogo",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\scripts\\run-backend.ps1"
+      ],
+      "isBackground": true,
+      "problemMatcher": [
+        {
+          "owner": "strrs-backend",
+          "pattern": {
+            "regexp": "^$"
+          },
+          "background": {
+            "activeOnStart": true,
+            "beginsPattern": "Starting StrrsApplication",
+            "endsPattern": "Started StrrsApplication in"
+          }
+        }
+      ],
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "always",
+        "group": "strrs"
+      }
+    },
+    {
+      "label": "STRRS: frontend (dev)",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoLogo",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\scripts\\run-frontend.ps1"
+      ],
+      "isBackground": true,
+      "problemMatcher": [
+        {
+          "owner": "strrs-frontend",
+          "pattern": {
+            "regexp": "^$"
+          },
+          "background": {
+            "activeOnStart": true,
+            "beginsPattern": "VITE v",
+            "endsPattern": "ready in"
+          }
+        }
+      ],
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "always",
+        "group": "strrs"
+      }
+    },
+    {
+      "label": "STRRS: start both",
+      "dependsOrder": "parallel",
+      "dependsOn": [
+        "STRRS: backend (dev)",
+        "STRRS: frontend (dev)"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "STRRS: stop servers",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoLogo",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\stop-strrs.ps1"
+      ],
+      "problemMatcher": []
+    }
+  ]
+}
